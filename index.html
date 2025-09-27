@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Portfolio</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader"></div>
+        <p>Loading Portfolio...</p>
+    </div>
+
+    <div id="project-modal" class="project-modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="project-title"></h2>
+            <video id="project-video" controls></video>
+            <p id="project-description"></p>
+            <a id="project-github" target="_blank" class="github-link">View on GitHub</a>
+        </div>
+    </div>
+
+    <div class="instructions">
+        <p>Click on projects to explore • Scroll to zoom • Drag to rotate</p>
+    </div>
+
+    <canvas id="canvas"></canvas>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

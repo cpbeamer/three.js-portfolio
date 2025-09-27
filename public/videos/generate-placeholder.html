@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Placeholder Videos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: white;
+            padding: 20px;
+        }
+
+        canvas {
+            border: 2px solid #00d9ff;
+            margin: 10px;
+            display: none;
+        }
+
+        button {
+            background: #00d9ff;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 10px;
+        }
+
+        button:hover {
+            background: #00a0cc;
+        }
+
+        #status {
+            margin: 20px 0;
+        }
+
+        .project-preview {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+
+        .project-preview canvas {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Generate Placeholder Video Frames</h1>
+    <p>This page generates static placeholder images for the video slots. Since actual video generation requires backend processing, these will serve as placeholders.</p>
+
+    <button onclick="generatePlaceholders()">Generate All Placeholders</button>
+
+    <div id="status"></div>
+    <div id="previews"></div>
+
+    <script>
+        const projects = [
+            { id: 1, title: "AI Chat Application", color: "#00ff88" },
+            { id: 2, title: "E-Commerce Platform", color: "#ff00ff" },
+            { id: 3, title: "Data Visualization", color: "#00d9ff" },
+            { id: 4, title: "Mobile Fitness Tracker", color: "#ffaa00" },
+            { id: 5, title: "Blockchain Voting", color: "#8800ff" },
+            { id: 6, title: "AR Educational Game", color: "#00ffaa" },
+            { id: 7, title: "Weather Prediction API", color: "#ff0088" },
+            { id: 8, title: "Social Media Analytics", color: "#0088ff" }
+        ];
+
+        function generatePlaceholders() {
+            const previewsDiv = document.getElementById('previews');
+            const statusDiv = document.getElementById('status');
+            previewsDiv.innerHTML = '';
+            statusDiv.innerHTML = 'Generating placeholder images...';
+
+            projects.forEach((project, index) => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1920;
+                canvas.height = 1080;
+                const ctx = canvas.getContext('2d');
+
+                // Create gradient background
+                const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                gradient.addColorStop(0, project.color);
+                gradient.addColorStop(1, '#000000');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Add grid pattern
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+                ctx.lineWidth = 1;
+                for (let i = 0; i < canvas.width; i += 50) {
+                    ctx.beginPath();
+                    ctx.moveTo(i, 0);
+                    ctx.lineTo(i, canvas.height);
+                    ctx.stroke();
+                }
+                for (let i = 0; i < canvas.height; i += 50) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, i);
+                    ctx.lineTo(canvas.width, i);
+                    ctx.stroke();
+                }
+
+                // Add project title
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 80px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(project.title, canvas.width / 2, canvas.height / 2 - 100);
+
+                // Add project number
+                ctx.font = '60px Arial';
+                ctx.fillText(`Project ${project.id}`, canvas.width / 2, canvas.height / 2);
+
+                // Add demo text
+                ctx.font = '40px Arial';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+                ctx.fillText('Demo Video Placeholder', canvas.width / 2, canvas.height / 2 + 100);
+
+                // Add decorative elements
+                ctx.strokeStyle = project.color;
+                ctx.lineWidth = 4;
+                ctx.strokeRect(100, 100, canvas.width - 200, canvas.height - 200);
+
+                // Create preview
+                const previewDiv = document.createElement('div');
+                previewDiv.className = 'project-preview';
+
+                const previewCanvas = document.createElement('canvas');
+                previewCanvas.width = 320;
+                previewCanvas.height = 180;
+                const previewCtx = previewCanvas.getContext('2d');
+                previewCtx.drawImage(canvas, 0, 0, 320, 180);
+
+                const label = document.createElement('p');
+                label.textContent = `project${project.id}.jpg`;
+
+                previewDiv.appendChild(previewCanvas);
+                previewDiv.appendChild(label);
+                previewsDiv.appendChild(previewDiv);
+
+                // Convert to blob and create download link
+                canvas.toBlob((blob) => {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `project${project.id}.jpg`;
+                    a.textContent = `Download project${project.id}.jpg`;
+                    a.style.display = 'block';
+                    previewDiv.appendChild(a);
+                }, 'image/jpeg', 0.9);
+            });
+
+            statusDiv.innerHTML = 'Placeholder images generated! Right-click and save each image, then place them in the public/videos folder with .mp4 extension in the filename (they will be treated as video placeholders).';
+        }
+    </script>
+</body>
+</html>
